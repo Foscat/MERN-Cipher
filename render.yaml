@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: enigma-mern-overhaul
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci && npm --prefix client ci && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: REQUIRE_DB_CONNECTION
+        value: "true"
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false

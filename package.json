@@ -1,0 +1,52 @@
+{
+  "name": "enigma-mern-overhaul",
+  "version": "0.5.0",
+  "description": "MERN-based Enigma app overhaul with a React shell, Express API, and server-owned cipher architecture.",
+  "main": "server.js",
+  "scripts": {
+    "start": "if-env NODE_ENV=production && npm run start:prod || npm run start:dev",
+    "dev": "npm run start:dev",
+    "start:prod": "node server.js",
+    "start:dev": "concurrently \"nodemon --watch app --watch server.js server.js\" \"npm --prefix client run dev\"",
+    "server:dev": "nodemon --watch app --watch server.js server.js",
+    "client:install": "npm --prefix client install",
+    "client:dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "preview": "npm --prefix client run preview",
+    "health": "node scripts/check-health.js",
+    "heroku-postbuild": "npm run build",
+    "cipher:check": "node scripts/check-cipher-service.js",
+    "cipher:api-check": "node scripts/check-cipher-api.js",
+    "security:check": "node scripts/check-security.js",
+    "test": "npm run test:backend && npm run test:client",
+    "test:backend": "vitest run --config vitest.config.mjs --coverage",
+    "test:backend:watch": "vitest --config vitest.config.mjs",
+    "test:client": "npm --prefix client run test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Foscat/MERN_app-template.git"
+  },
+  "author": "Foscat",
+  "license": "ISC",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.8",
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.10",
+    "supertest": "^7.1.1",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.2.0",
+    "if-env": "^1.0.4",
+    "mongoose": "^8.20.1"
+  },
+  "bugs": {
+    "url": "https://github.com/Foscat/MERN_app-template/issues"
+  },
+  "homepage": "https://github.com/Foscat/enigma-mern-overhaul#readme"
+}
